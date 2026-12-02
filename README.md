@@ -4,6 +4,8 @@
 
 [Исходный код в GitHub](https://github.com/sh1nek0/todo-list) · [Копия в GitLab](https://gitlab.com/straiker.showr/todo-list)
 
+[Открыть приложение](https://sh1nek0.github.io/todo-list/)
+
 ## Соответствие заданию
 
 | Требование | Реализация |
@@ -85,6 +87,8 @@ npm run test:e2e
 Основная площадка для просмотра — GitHub Pages. В `.github/workflows/pages.yml` настроены установка зависимостей, тесты, проверка типов, сборка и автоматическая публикация после изменений основной ветки. Компьютер разработчика для работы сайта не требуется.
 
 Для новой копии репозитория выберите GitHub Actions в Settings → Pages. Изменения только Markdown-файлов не запускают повторную сборку; вручную её можно запустить через Actions → Publish GitHub Pages → Run workflow.
+
+В локальном проекте remote `github` указывает на GitHub, `origin` — на GitLab. Ветка `main` отслеживает GitHub: обычный `git push` запускает публикацию сайта. Для обновления копии в GitLab выполните `git push origin main`.
 
 Копия исходников хранится в [GitLab](https://gitlab.com/straiker.showr/todo-list). В `.gitlab-ci.yml` подготовлен альтернативный вариант публикации через GitLab Pages.
 
