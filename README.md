@@ -2,7 +2,7 @@
 
 Приложение для одного пользователя на React, TypeScript и Vite. Пользователь вводит название задачи, переключает её статус и удаляет ненужные записи. Список хранится в браузере через `localStorage`.
 
-[Исходный код в GitLab](https://gitlab.com/straiker.showr/todo-list)
+[Исходный код в GitHub](https://github.com/sh1nek0/todo-list) · [Копия в GitLab](https://gitlab.com/straiker.showr/todo-list)
 
 ## Соответствие заданию
 
@@ -82,9 +82,15 @@ npm run test:e2e
 
 ## Публикация
 
-Исходный код размещается в [GitLab](https://gitlab.com/straiker.showr/todo-list). В `.gitlab-ci.yml` настроены установка зависимостей, тесты, проверка типов и сборка.
+Основная площадка для просмотра — GitHub Pages. В `.github/workflows/pages.yml` настроены установка зависимостей, тесты, проверка типов, сборка и автоматическая публикация после изменений основной ветки. Компьютер разработчика для работы сайта не требуется.
+
+Для новой копии репозитория выберите GitHub Actions в Settings → Pages. Изменения только Markdown-файлов не запускают повторную сборку; вручную её можно запустить через Actions → Publish GitHub Pages → Run workflow.
+
+Копия исходников хранится в [GitLab](https://gitlab.com/straiker.showr/todo-list). В `.gitlab-ci.yml` подготовлен альтернативный вариант публикации через GitLab Pages.
 
 После успешной проверки основной ветки задача `deploy-pages` автоматически публикует сборку в GitLab Pages. Адрес опубликованного сайта доступен в проекте в разделе Deploy → Pages. Нужен GitLab 17.9+ с включённым Pages и доступными CI runners. `base: './'` позволяет разместить содержимое `dist/` в подпапке проекта.
+
+GitLab.com требует подтверждённый аккаунт владельца для запуска CI. Если pipeline сообщает `The pipeline failed due to the user not being verified`, нужно пройти проверку аккаунта в GitLab и запустить pipeline повторно.
 
 ## Использование AI
 
