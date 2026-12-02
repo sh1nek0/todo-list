@@ -1,0 +1,34 @@
+image: node:22-alpine
+
+stages:
+  - verify
+  - deploy
+
+verify:
+  stage: verify
+  script:
+    - npm ci
+    - npm run check
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 week
+
+# Publishing is a separate, optional manual action after successful checks.
+# Requires GitLab 17.9+ with Pages enabled.
+deploy-pages:
+  stage: deploy
+  needs:
+    - job: verify
+      artifacts: true
+  script:
+    - test -f dist/index.html
+  pages:
+    publish: dist
+  artifacts:
+    paths:
+      - dist
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: true

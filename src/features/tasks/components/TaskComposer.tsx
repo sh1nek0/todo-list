@@ -1,0 +1,49 @@
+import { useRef, useState, type FormEvent } from 'react';
+import { Icon } from '../../../shared/ui/Icon';
+import { MAX_TASK_LENGTH } from '../model/task';
+
+interface TaskComposerProps {
+  onAdd: (title: string) => boolean;
+}
+
+export function TaskComposer({ onAdd }: TaskComposerProps) {
+  const [title, setTitle] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!onAdd(title)) return;
+    setTitle('');
+    inputRef.current?.focus();
+  }
+
+  return (
+    <form className="task-composer" onSubmit={handleSubmit}>
+      <label htmlFor="new-task">Что нужно сделать?</label>
+      <div className="composer-controls">
+        <div className="task-input-wrap">
+          <Icon name="plus" />
+          <input
+            ref={inputRef}
+            id="new-task"
+            name="task"
+            type="text"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            placeholder="Например, прочитать новую книгу"
+            maxLength={MAX_TASK_LENGTH}
+            autoComplete="off"
+            aria-describedby="task-input-hint"
+          />
+        </div>
+        <button className="button-primary" type="submit" disabled={!title.trim()}>
+          <Icon name="plus" />
+          Добавить
+        </button>
+      </div>
+      <p className="input-hint" id="task-input-hint">
+        Маленький шаг к большому результату. <span>Enter — добавить</span>
+      </p>
+    </form>
+  );
+}
