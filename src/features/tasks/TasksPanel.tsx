@@ -7,9 +7,11 @@ import { TaskProgress } from './components/TaskProgress';
 import type { TaskFilter } from './model/task';
 import { useTasks } from './model/useTasks';
 
+/** Контейнер функциональности: связывает модель с компонентами и хранит выбранный фильтр. */
 export function TasksPanel() {
   const { tasks, storageError, addTask, toggleTask, removeTask } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
+  // Производные значения вычисляются из одного списка, чтобы счётчики не расходились с ним.
   const completed = tasks.filter((task) => task.completed).length;
   const counts = { all: tasks.length, active: tasks.length - completed, completed };
   const visibleTasks = tasks.filter((task) =>
@@ -18,6 +20,7 @@ export function TasksPanel() {
 
   function handleAdd(title: string) {
     const added = addTask(title);
+    // Новая невыполненная задача должна сразу быть видна даже из фильтра выполненных.
     if (added && filter === 'completed') setFilter('all');
     return added;
   }

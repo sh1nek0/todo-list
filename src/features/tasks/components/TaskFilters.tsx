@@ -12,6 +12,7 @@ const filters: { value: TaskFilter; label: string }[] = [
   { value: 'completed', label: 'Готово' },
 ];
 
+/** Управляемые фильтры: выбранное значение и счётчики приходят из TasksPanel. */
 export function TaskFilters({ value, counts, onChange }: TaskFiltersProps) {
   return (
     <div className="task-filters" role="group" aria-label="Фильтр задач">

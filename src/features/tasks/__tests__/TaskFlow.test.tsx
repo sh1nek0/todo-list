@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { App } from '../../../app/App';
 import { loadTasks, TASKS_STORAGE_KEY } from '../lib/taskStorage';
 
+// Повторные вызовы StrictMode помогают проверить, что инициализация не затирает данные.
 function renderApp() {
   return render(<StrictMode><App /></StrictMode>);
 }

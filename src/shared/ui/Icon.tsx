@@ -13,6 +13,7 @@ const paths = {
 
 type IconProps = SVGProps<SVGSVGElement> & { name: keyof typeof paths };
 
+/** Декоративная иконка; доступное название действия задаёт родительская кнопка или подпись. */
 export function Icon({ name, ...props }: IconProps) {
   return (
     <svg

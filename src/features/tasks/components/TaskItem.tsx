@@ -13,7 +13,9 @@ const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
   month: 'short',
 });
 
+/** Строка задачи сообщает действия по ID; completed включает зачёркивание через CSS. */
 export function TaskItem({ task, onToggle, onRemove }: TaskItemProps) {
+  // Связываем название с нативным чекбоксом: нажатие на текст тоже переключает статус.
   const checkboxId = useId();
 
   return (

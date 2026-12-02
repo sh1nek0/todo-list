@@ -10,6 +10,7 @@ interface TaskListProps {
   onRemove: (id: Task['id']) => void;
 }
 
+// Пустой список при первом запуске и пустой результат фильтра требуют разных подсказок.
 function EmptyState({ filter, total }: Pick<TaskListProps, 'filter' | 'total'>) {
   const title = total === 0
     ? 'У больших дел маленькое начало'
@@ -38,6 +39,7 @@ function EmptyState({ filter, total }: Pick<TaskListProps, 'filter' | 'total'>) 
   );
 }
 
+/** Получает уже отфильтрованные задачи; отображение списка не меняет исходные данные. */
 export function TaskList({ tasks, filter, total, onToggle, onRemove }: TaskListProps) {
   if (tasks.length === 0) return <EmptyState filter={filter} total={total} />;
 

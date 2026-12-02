@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test('задачи и статусы сохраняются после настоящей перезагрузки', async ({ page }, testInfo) => {
+// Проверяем production-сборку в настоящем браузере: page.reload сохраняет localStorage.
+test('задачи и статусы сохраняются после настоящей перезагрузки', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -16,7 +17,6 @@ test('задачи и статусы сохраняются после наст�
   await expect(page.getByRole('checkbox', { name: 'Выпить чашку кофе' })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Подготовить тестовое задание' })).not.toBeChecked();
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '33');
-  await page.screenshot({ path: testInfo.outputPath('tasks.png'), fullPage: true });
 
   await page.getByRole('button', { name: /^Готово/ }).click();
   await expect(page.getByRole('checkbox')).toHaveCount(1);
@@ -29,10 +29,10 @@ test('задачи и статусы сохраняются после наст�
 });
 
 test('пустые задачи запрещены, длинный текст помещается на экране', async ({ page }, testInfo) => {
+  // Для мобильного проекта проверяем минимальную поддерживаемую ширину в 320 px.
   if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Добавить' })).toBeDisabled();
-  await page.screenshot({ path: testInfo.outputPath('empty.png'), fullPage: true });
   await page.getByRole('textbox').fill('   ');
   await page.getByRole('textbox').press('Enter');
   await expect(page.getByRole('checkbox')).toHaveCount(0);

@@ -1,6 +1,7 @@
 import { TasksPanel } from '../features/tasks/TasksPanel';
 import { Icon } from '../shared/ui/Icon';
 
+/** Каркас страницы. Состоянием задач и действиями пользователя владеет TasksPanel. */
 export function App() {
   const today = new Date();
   const dateLabel = new Intl.DateTimeFormat('ru-RU', {

@@ -1,3 +1,4 @@
+/** Два состояния задачи представлены boolean; id и createdAt — служебные поля. */
 export interface Task {
   id: string;
   title: string;
@@ -5,6 +6,7 @@ export interface Task {
   createdAt: string;
 }
 
+// Фильтр управляет отображением и не добавляет задаче новых состояний.
 export type TaskFilter = 'all' | 'active' | 'completed';
 
 export const MAX_TASK_LENGTH = 180;

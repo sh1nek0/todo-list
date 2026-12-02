@@ -10,12 +10,13 @@ verify:
     - npm ci
     - npm run check
   artifacts:
+    # Сборка нужна ручной задаче Pages; исходники и отчёты браузера не публикуются.
     paths:
       - dist
     expire_in: 1 week
 
-# Publishing is a separate, optional manual action after successful checks.
-# Requires GitLab 17.9+ with Pages enabled.
+# Публикация запускается вручную после успешных проверок.
+# Нужен GitLab 17.9+ с включённым Pages.
 deploy-pages:
   stage: deploy
   needs:

@@ -5,6 +5,7 @@ interface TaskProgressProps {
   completed: number;
 }
 
+/** Отображает статистику из props; при пустом списке процент равен нулю. */
 export function TaskProgress({ total, completed }: TaskProgressProps) {
   const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
 

@@ -6,12 +6,14 @@ interface TaskComposerProps {
   onAdd: (title: string) => boolean;
 }
 
+/** Форма владеет только черновиком; создание и проверку задачи передаёт модели через onAdd. */
 export function TaskComposer({ onAdd }: TaskComposerProps) {
   const [title, setTitle] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Очищаем поле и возвращаем фокус только после принятого моделью добавления.
     if (!onAdd(title)) return;
     setTitle('');
     inputRef.current?.focus();
