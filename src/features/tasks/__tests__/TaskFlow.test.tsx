@@ -3,7 +3,8 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../../../app/App';
-import { loadTasks, TASKS_STORAGE_KEY } from '../lib/taskStorage';
+import { TASKS_STORAGE_KEY } from '../lib/taskStorage';
+import { loadBoard } from '../../board/lib/boardStorage';
 
 // Повторные вызовы StrictMode помогают проверить, что инициализация не затирает данные.
 function renderApp() {
@@ -21,7 +22,7 @@ describe('Работа со списком задач', () => {
     expect(screen.getByRole('checkbox', { name: 'Прочитать книгу' })).not.toBeChecked();
     expect(input).toHaveValue('');
     expect(input).toHaveFocus();
-    expect(loadTasks().tasks[0]?.title).toBe('Прочитать книгу');
+    expect(loadBoard().lists[0]?.tasks[0]?.title).toBe('Прочитать книгу');
   });
 
   it('не добавляет пустую задачу и строку из пробелов', async () => {
@@ -30,7 +31,7 @@ describe('Работа со списком задач', () => {
     const button = screen.getByRole('button', { name: 'Добавить' });
     expect(button).toBeDisabled();
 
-    await user.type(screen.getByRole('textbox'), '   {Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), '   {Enter}');
 
     expect(button).toBeDisabled();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
@@ -40,7 +41,7 @@ describe('Работа со списком задач', () => {
   it('переключает выполнение в обе стороны и фильтрует задачи', async () => {
     const user = userEvent.setup();
     renderApp();
-    const input = screen.getByRole('textbox');
+    const input = screen.getByRole('textbox', { name: 'Что нужно сделать?' });
     await user.type(input, 'Купить продукты{Enter}');
     await user.type(input, 'Полить цветы{Enter}');
     await user.click(screen.getByRole('checkbox', { name: 'Купить продукты' }));
@@ -63,8 +64,8 @@ describe('Работа со списком задач', () => {
   it('восстанавливает задачи и их статус после повторного открытия, сохраняет удаление', async () => {
     const user = userEvent.setup();
     const firstMount = renderApp();
-    await user.type(screen.getByRole('textbox'), 'Отправить тестовое задание{Enter}');
-    await user.type(screen.getByRole('textbox'), 'Проверить сборку{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), 'Отправить тестовое задание{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), 'Проверить сборку{Enter}');
     await user.click(screen.getByRole('checkbox', { name: 'Проверить сборку' }));
     firstMount.unmount();
 
@@ -84,7 +85,7 @@ describe('Работа со списком задач', () => {
     const user = userEvent.setup();
     renderApp();
     await user.click(screen.getByRole('button', { name: /^Готово/ }));
-    await user.type(screen.getByRole('textbox'), 'Новая задача{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), 'Новая задача{Enter}');
 
     expect(screen.getByRole('checkbox', { name: 'Новая задача' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Все/ })).toHaveAttribute('aria-pressed', 'true');
@@ -96,7 +97,7 @@ describe('Работа со списком задач', () => {
     });
     const user = userEvent.setup();
     renderApp();
-    await user.type(screen.getByRole('textbox'), 'Важное дело{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), 'Важное дело{Enter}');
 
     expect(screen.getByRole('checkbox', { name: 'Важное дело' })).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('Не удалось сохранить задачи');
@@ -104,7 +105,7 @@ describe('Работа со списком задач', () => {
     vi.restoreAllMocks();
     await user.click(screen.getByRole('checkbox', { name: 'Важное дело' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(loadTasks().tasks[0]?.completed).toBe(true);
+    expect(loadBoard().lists[0]?.tasks[0]?.completed).toBe(true);
   });
 
   it('не затирает повреждённую запись при открытии приложения', () => {
@@ -119,7 +120,7 @@ describe('Работа со списком задач', () => {
     const user = userEvent.setup();
     renderApp();
     const title = '<img src=x onerror=alert(1)>';
-    await user.type(screen.getByRole('textbox'), `${title}{Enter}`);
+    await user.type(screen.getByRole('textbox', { name: 'Что нужно сделать?' }), `${title}{Enter}`);
 
     expect(screen.getByRole('checkbox', { name: title })).toBeInTheDocument();
     expect(document.querySelector('img')).toBeNull();

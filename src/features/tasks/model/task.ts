@@ -18,3 +18,12 @@ export function normalizeTaskTitle(title: string): string {
 export function isValidTaskTitle(title: string): boolean {
   return title.length > 0 && title.length <= MAX_TASK_LENGTH;
 }
+
+/** Общая runtime-проверка задачи для прежнего и нового форматов хранения. */
+export function isTask(value: unknown): value is Task {
+  if (typeof value !== 'object' || value === null) return false;
+  const task = value as Record<string, unknown>;
+  return typeof task.id === 'string' && task.id.trim().length > 0 &&
+    typeof task.title === 'string' && isValidTaskTitle(normalizeTaskTitle(task.title)) &&
+    typeof task.completed === 'boolean' && typeof task.createdAt === 'string' && Number.isFinite(Date.parse(task.createdAt));
+}

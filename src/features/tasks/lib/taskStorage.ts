@@ -1,6 +1,6 @@
-import { isValidTaskTitle, normalizeTaskTitle, type Task } from '../model/task';
+import { isTask, type Task } from '../model/task';
 
-// Версия в ключе и документе позволяет явно различать форматы сохранённых данных.
+// Прежний формат одного списка используется только для безопасного переноса в полотно.
 export const TASKS_STORAGE_KEY = 'tofo.tasks.v1';
 
 interface StoredTasks {
@@ -11,22 +11,6 @@ interface StoredTasks {
 interface LoadResult {
   tasks: Task[];
   error: string | null;
-}
-
-// Данные браузерного хранилища проверяются во время выполнения: TypeScript не проверяет JSON.
-function isTask(value: unknown): value is Task {
-  if (typeof value !== 'object' || value === null) return false;
-  const task = value as Record<string, unknown>;
-
-  return (
-    typeof task.id === 'string' &&
-    task.id.trim().length > 0 &&
-    typeof task.title === 'string' &&
-    isValidTaskTitle(normalizeTaskTitle(task.title)) &&
-    typeof task.completed === 'boolean' &&
-    typeof task.createdAt === 'string' &&
-    Number.isFinite(Date.parse(task.createdAt))
-  );
 }
 
 function isStoredTasks(value: unknown): value is StoredTasks {
@@ -58,10 +42,4 @@ export function loadTasks(): LoadResult {
       error: 'Не удалось загрузить сохранённые задачи. После изменения списка будут сохранены новые данные.',
     };
   }
-}
-
-/** Ошибки квоты и доступа передаются в useTasks, который показывает предупреждение пользователю. */
-export function saveTasks(tasks: Task[]): void {
-  const data: StoredTasks = { version: 1, tasks };
-  window.localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(data));
 }

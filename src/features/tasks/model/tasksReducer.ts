@@ -1,6 +1,6 @@
 import type { Task } from './task';
 
-type TaskAction =
+export type TaskAction =
   | { type: 'added'; task: Task }
   | { type: 'toggled'; id: Task['id'] }
   | { type: 'removed'; id: Task['id'] };

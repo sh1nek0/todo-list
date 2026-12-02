@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '../../../shared/ui/Icon';
 import { MAX_TASK_LENGTH } from '../model/task';
 
@@ -10,6 +10,8 @@ interface TaskComposerProps {
 export function TaskComposer({ onAdd }: TaskComposerProps) {
   const [title, setTitle] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const inputId = useId();
+  const hintId = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,13 +23,13 @@ export function TaskComposer({ onAdd }: TaskComposerProps) {
 
   return (
     <form className="task-composer" onSubmit={handleSubmit}>
-      <label htmlFor="new-task">Что нужно сделать?</label>
+      <label htmlFor={inputId}>Что нужно сделать?</label>
       <div className="composer-controls">
         <div className="task-input-wrap">
           <Icon name="plus" />
           <input
             ref={inputRef}
-            id="new-task"
+            id={inputId}
             name="task"
             type="text"
             value={title}
@@ -35,7 +37,7 @@ export function TaskComposer({ onAdd }: TaskComposerProps) {
             placeholder="Например, прочитать новую книгу"
             maxLength={MAX_TASK_LENGTH}
             autoComplete="off"
-            aria-describedby="task-input-hint"
+            aria-describedby={hintId}
           />
         </div>
         <button className="button-primary" type="submit" disabled={!title.trim()}>
@@ -43,7 +45,7 @@ export function TaskComposer({ onAdd }: TaskComposerProps) {
           Добавить
         </button>
       </div>
-      <p className="input-hint" id="task-input-hint">
+      <p className="input-hint" id={hintId}>
         Маленький шаг к большому результату. <span>Enter — добавить</span>
       </p>
     </form>

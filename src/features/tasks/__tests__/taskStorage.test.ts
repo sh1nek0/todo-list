@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { loadTasks, saveTasks, TASKS_STORAGE_KEY } from '../lib/taskStorage';
+import { loadTasks, TASKS_STORAGE_KEY } from '../lib/taskStorage';
 import type { Task } from '../model/task';
 
 const task: Task = {
@@ -15,15 +15,15 @@ describe('Хранение задач', () => {
     expect(loadTasks()).toEqual({ tasks: [], error: null });
   });
 
-  it('сохраняет и читает версионированный документ, включая пустой список', () => {
-    saveTasks([task]);
+  it('читает прежний версионированный документ, включая пустой список', () => {
+    window.localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify({ version: 1, tasks: [task] }));
     expect(loadTasks()).toEqual({ tasks: [task], error: null });
     expect(JSON.parse(window.localStorage.getItem(TASKS_STORAGE_KEY)!)).toEqual({
       version: 1,
       tasks: [task],
     });
 
-    saveTasks([]);
+    window.localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify({ version: 1, tasks: [] }));
     expect(loadTasks()).toEqual({ tasks: [], error: null });
   });
 
