@@ -1,5 +1,31 @@
 import { expect, test } from '@playwright/test';
 
+test('тема переключается с клавиатуры и сохраняется вместе с задачами', async ({ page }, testInfo) => {
+  if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('textbox').fill('Проверить тёмную тему');
+  await page.getByRole('textbox').press('Enter');
+  await page.getByRole('checkbox').check();
+
+  const toggle = page.getByRole('button', { name: 'Включить тёмную тему' });
+  await toggle.focus();
+  await toggle.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('dark');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('checkbox')).toBeChecked();
+
+  await page.getByRole('button', { name: 'Включить светлую тему' }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByRole('checkbox')).toBeChecked();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 // Проверяем production-сборку в настоящем браузере: page.reload сохраняет localStorage.
 test('задачи и статусы сохраняются после настоящей перезагрузки', async ({ page }) => {
   const errors: string[] = [];

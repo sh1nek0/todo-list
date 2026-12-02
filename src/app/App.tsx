@@ -1,4 +1,5 @@
 import { TasksPanel } from '../features/tasks/TasksPanel';
+import { ThemeToggle } from '../features/theme/ThemeToggle';
 import { Icon } from '../shared/ui/Icon';
 
 /** Каркас страницы. Состоянием задач и действиями пользователя владеет TasksPanel. */
@@ -19,7 +20,10 @@ export function App() {
           <span>дело<span className="brand-period">.</span></span>
         </a>
         <span className="header-caption">Порядок в делах. Лёгкость в голове.</span>
-        <span className="personal-badge"><Icon name="list" />Личное пространство</span>
+        <div className="header-actions">
+          <span className="personal-badge"><Icon name="list" />Личное пространство</span>
+          <ThemeToggle />
+        </div>
       </header>
       <main id="main">
         <div className="page-heading">
