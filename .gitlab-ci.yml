@@ -15,7 +15,7 @@ verify:
       - dist
     expire_in: 1 week
 
-# Публикация запускается вручную после успешных проверок.
+# Основная ветка автоматически публикуется после успешных проверок.
 # Нужен GitLab 17.9+ с включённым Pages.
 deploy-pages:
   stage: deploy
@@ -31,5 +31,3 @@ deploy-pages:
       - dist
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      when: manual
-      allow_failure: true
